@@ -479,7 +479,8 @@
 // api.ts
 import axios from "axios";
 
-const API_URL = "https://moodnote-jbpm.onrender.com";
+// const API_URL = "https://moodnote-jbpm.onrender.com";
+const API_URL = "http://localhost:5000";
 
 // Create an Axios instance with base URL
 const api = axios.create({
@@ -590,7 +591,7 @@ export const getWeeklyTrends = async () => {
 };
 
 export const getPieData = async () => {
-  const response = await api.get("/moods/pie-data");
+  const response = await api.get("/moods/pie");
   return response.data.data; // { negative: count, ... }
 };
 
@@ -674,9 +675,34 @@ export const editProfile = async (data: {
   const response = await api.put("/profile", data);
   return response.data.data; // { userData }
 };
+// Add this export to api.ts (after getWeekProgress or in the Note API section)
 
+// api.ts (add this export after getWeekProgress or in the Note API section)
+export const getTotalStreaks = async () => {
+  const response = await api.get("/notes/total-streaks");
+  return response.data.data; // { totalStreaks }
+};
 // Profile/Auth API (add after editProfile)
 export const getMe = async () => {
   const response = await api.get("/auth/me");
   return response.data.data; // { id, email, username }
+};
+// api.ts (add this export in the Mood API section, after getPositiveDays or similar)
+
+export const getIndividualMoodCounts = async () => {
+  const response = await api.get("/moods/mood-count");
+  return response.data.data; // { ecstatic: count, happy: count, stressed: count, peaceful: count }
+};
+// api.ts (add this export in the Mood API section, after getIndividualMoodCounts)
+
+export const getMoodNoteCounts = async () => {
+  const response = await api.get("/moods/moodnotecount");
+  return response.data.data; // { ecstatic: { moodCount, noteCount }, ... }
+};
+// api.ts (updated the existing getWeeklyTrends export to getWeeklyMoodCounts in the Mood API section)
+// api.ts (add this export in the Mood API section, after getIndividualMoodCounts)
+
+export const getWeeklyMoodCounts = async () => {
+  const response = await api.get("/moods/mood-weekly");
+  return response.data.data; // { mon: {ecstatic: count, happy: count, stressed: count, peaceful: count, total: count}, ... }
 };

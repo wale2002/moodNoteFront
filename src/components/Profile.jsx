@@ -1,4 +1,6 @@
-// // import React, { useState, useRef } from "react";
+
+
+// // import React, { useState, useEffect } from "react";
 // // import {
 // //   Mail,
 // //   Lock,
@@ -9,7 +11,6 @@
 // //   Download,
 // //   X,
 // // } from "lucide-react";
-// // import axios from "axios";
 // // import {
 // //   BarChart,
 // //   Bar,
@@ -20,6 +21,14 @@
 // //   ResponsiveContainer,
 // // } from "recharts";
 // // import html2canvas from "html2canvas";
+// // import {
+// //   changePassword,
+// //   editProfile,
+// //   getTotalCount,
+// //   getStreak,
+// //   getMe,
+// //   getMoodNoteCounts,
+// // } from "../api";
 
 // // // --- Data & Constants ---
 // // const moodPatternData = [
@@ -38,6 +47,13 @@
 // //   excited: "#FFC107",
 // //   peaceful: "#9C27B0",
 // //   neutral: "#2196F3",
+// // };
+
+// // const moodMap = {
+// //   ecstatic: { name: "Excited", emoji: "🤩" },
+// //   happy: { name: "Happy", emoji: "😊" },
+// //   stressed: { name: "Stressed", emoji: "😩" },
+// //   peaceful: { name: "Peaceful", emoji: "😌" },
 // // };
 
 // // const CustomTooltip = ({ active, payload, label }) => {
@@ -61,7 +77,6 @@
 
 // // // 🖼️ DEDICATED EXPORT CARD COMPONENT
 // // const ExportSummaryCard = ({ stats, date, socialTag, topMoods }) => {
-// //   // Define a default/fallback set
 // //   const defaultMoods = [
 // //     { name: "Happy", emoji: "😊" },
 // //     { name: "Neutral", emoji: "😐" },
@@ -79,7 +94,6 @@
 // //         boxShadow: "0 10px 30px rgba(0,0,0,0.3)",
 // //       }}
 // //     >
-// //       {/* Dynamic Emojis/Header Area based on top moods */}
 // //       <div className="absolute top-0 left-0 w-full h-48 flex justify-around items-start pt-10 opacity-70">
 // //         {displayMoods.map((mood, index) => (
 // //           <div
@@ -101,7 +115,6 @@
 // //         >
 // //           top moods
 // //         </h1>
-// //         {/* Dynamic Mood Names */}
 // //         <div className="flex justify-around text-lg font-semibold text-gray-800">
 // //           {displayMoods.map((mood, index) => (
 // //             <span key={index} className="text-white font-medium text-lg">
@@ -111,7 +124,6 @@
 // //         </div>
 // //       </div>
 
-// //       {/* Stats Cards Section (using dynamic data) */}
 // //       <div className="relative z-20 grid grid-cols-3 gap-3 mt-12">
 // //         {stats.map((stat, index) => (
 // //           <div
@@ -140,7 +152,6 @@
 // //         ))}
 // //       </div>
 
-// //       {/* Footer Info */}
 // //       <div className="relative z-20 flex justify-between items-end mt-12 pt-4 border-t border-white border-opacity-50 text-sm">
 // //         <div>
 // //           <p className="font-semibold text-gray-800 text-lg">{date}</p>
@@ -158,10 +169,14 @@
 // //   const [loading, setLoading] = useState(false);
 // //   const [message, setMessage] = useState("");
 // //   const [exportFormat, setExportFormat] = useState("JPEG");
-
-// //   // NEW STATES for Preview Modal
 // //   const [showPreviewModal, setShowPreviewModal] = useState(false);
 // //   const [previewImageSrc, setPreviewImageSrc] = useState("");
+// //   const [stats, setStats] = useState([
+// //     { label: "Total Notes", value: 0 },
+// //     { label: "Day Streak", value: 0 },
+// //     { label: "Happy Days", value: "0%" },
+// //   ]);
+// //   const [moodDistribution, setMoodDistribution] = useState({});
 
 // //   const [formData, setFormData] = useState({
 // //     oldPassword: "",
@@ -176,38 +191,57 @@
 // //   });
 // //   const [tempProfile, setTempProfile] = useState(profile);
 
-// //   // Hardcoded stats for the export card (match the provided data)
-// //   const exportStats = [
-// //     { label: "Total Notes", value: 49 },
-// //     { label: "Day Streak", value: 7 },
-// //     { label: "Happy Days", value: "45%" },
-// //   ];
+// //   // Fetch stats and profile
+// //   useEffect(() => {
+// //     const fetchStats = async () => {
+// //       try {
+// //         const [totalRes, streakRes, user, moodDist] = await Promise.all([
+// //           getTotalCount(),
+// //           getStreak(),
+// //           getMe(),
+// //           getMoodNoteCounts(),
+// //         ]);
+// //         const userProfile = {
+// //           username: user.username || "user",
+// //           email: user.email || "user@fifthlab.com",
+// //           phone: "+234 805 678 6758", // Keep hardcoded if not available
+// //         };
+// //         setProfile(userProfile);
+// //         setTempProfile(userProfile);
+// //         setStats([
+// //           { label: "Total Notes", value: totalRes.count },
+// //           { label: "Day Streak", value: streakRes.streak },
+// //           { label: "Happy Days", value: "45%" }, // Hardcoded for now
+// //         ]);
+// //         setMoodDistribution(moodDist);
+// //       } catch (err) {
+// //         console.error(err);
+// //       }
+// //     };
+// //     fetchStats();
+// //   }, []);
 
-// //   // Function to calculate top moods and their emojis
+// //   // Function to calculate top moods
 // //   const getTopMoods = () => {
-// //     // Aggregate total counts for each mood across the week
 // //     const moodTotals = moodPatternData.reduce((acc, day) => {
 // //       Object.keys(moodColors).forEach((mood) => {
-// //         // Exclude the 'name' key and only sum numeric mood values
-// //         if (day.hasOwnProperty(mood)) {
+// //         if (Object.prototype.hasOwnProperty.call(day, mood)) {
 // //           acc[mood] = (acc[mood] || 0) + day[mood];
 // //         }
 // //       });
 // //       return acc;
 // //     }, {});
 
-// //     // Convert to array and sort by count (descending)
 // //     const sortedMoods = Object.entries(moodTotals)
 // //       .sort(([, a], [, b]) => b - a)
-// //       .slice(0, 3); // Take the top 3
+// //       .slice(0, 3);
 
-// //     // Map mood key to display name and large emoji
 // //     const moodMap = {
 // //       happy: { name: "Happy", emoji: "😊" },
 // //       neutral: { name: "Neutral", emoji: "😐" },
 // //       excited: { name: "Excited", emoji: "🤩" },
 // //       peaceful: { name: "Peaceful", emoji: "😌" },
-// //       stressed: { name: "Sad", emoji: "😭" }, // Using "Sad" label and crying emoji for stressed as per your image
+// //       stressed: { name: "Sad", emoji: "😭" },
 // //     };
 
 // //     return sortedMoods.map(([mood, count]) => ({
@@ -219,7 +253,6 @@
 
 // //   const topMoods = getTopMoods();
 
-// //   // --- Handlers ---
 // //   const handleChange = (e) => {
 // //     setTempProfile({
 // //       ...tempProfile,
@@ -227,10 +260,18 @@
 // //     });
 // //   };
 
-// //   const handleSave = () => {
-// //     setProfile(tempProfile);
-// //     setEditing(false);
-// //     // 🔗 TODO: Call API to update profile
+// //   const handleSave = async () => {
+// //     try {
+// //       await editProfile({
+// //         name: tempProfile.username,
+// //         email: tempProfile.email,
+// //       });
+// //       setProfile(tempProfile);
+// //       setTempProfile(tempProfile);
+// //       setEditing(false);
+// //     } catch (err) {
+// //       console.error("Error updating profile:", err);
+// //     }
 // //   };
 
 // //   const handleCancel = () => {
@@ -250,25 +291,15 @@
 // //     }
 
 // //     try {
-// //       const res = await axios.post(
-// //         "https://moodnote-jbpm.onrender.com/auth/change-password",
-// //         {
-// //           oldPassword: formData.oldPassword,
-// //           newPassword: formData.newPassword,
-// //         },
-// //         {
-// //           headers: {
-// //             Authorization: `Bearer ${localStorage.getItem("token")}`,
-// //             "Content-Type": "application/json",
-// //           },
-// //         }
-// //       );
-
-// //       setMessage(res.data.msg || "✅ Password updated successfully");
+// //       await changePassword({
+// //         oldPassword: formData.oldPassword,
+// //         newPassword: formData.newPassword,
+// //       });
+// //       setMessage("✅ Password updated successfully");
 // //       setFormData({ oldPassword: "", newPassword: "", confirmPassword: "" });
 // //       setShowPasswordModal(false);
 // //     } catch (err) {
-// //       setMessage(err.response?.data?.msg || "❌ Failed to update password");
+// //       setMessage(err?.response?.data?.msg || "❌ Failed to update password");
 // //     } finally {
 // //       setLoading(false);
 // //     }
@@ -279,9 +310,7 @@
 // //     window.location.href = "/signin";
 // //   };
 
-// //   // 📤 UPDATED: Capture image of the HIDDEN CARD and show preview modal
 // //   const handleExportData = async () => {
-// //     // Target the hidden card wrapper by its ID
 // //     const targetElement = document.getElementById("export-card-wrapper");
 
 // //     if (targetElement) {
@@ -291,13 +320,12 @@
 // //         const canvas = await html2canvas(targetElement, {
 // //           scale: 2,
 // //           useCORS: true,
-// //           backgroundColor: null, // Allow component background to show through
+// //           backgroundColor: null,
 // //         });
 
 // //         const imageType = exportFormat === "JPEG" ? "image/jpeg" : "image/png";
 // //         const dataUrl = canvas.toDataURL(imageType);
 
-// //         // Set the image source and open the modal for preview
 // //         setPreviewImageSrc(dataUrl);
 // //         setShowPreviewModal(true);
 // //       } catch (error) {
@@ -313,7 +341,6 @@
 // //     }
 // //   };
 
-// //   // ⬇️ Function to handle the actual file download from the modal
 // //   const handleDownload = () => {
 // //     if (previewImageSrc) {
 // //       const filename = `mood_summary_${new Date()
@@ -326,49 +353,60 @@
 // //       link.click();
 // //       document.body.removeChild(link);
 
-// //       // Close the modal after download
 // //       setShowPreviewModal(false);
 // //       setPreviewImageSrc("");
 // //     }
 // //   };
 
-// //   // --- UI Components (Bar Chart and Stats) ---
-// //   const MoodDistribution = () => (
-// //     <div className="bg-white p-6 rounded-xl shadow mb-6">
-// //       <h3 className="flex items-center text-[14px] font-sans text-[#0A0A0A] mb-4">
-// //         Mood Distribution <TrendingUp className="w-4 h-4 ml-2" />
-// //       </h3>
-// //       <div className="grid grid-cols-2 gap-4">
-// //         {[
-// //           { mood: "Happy", emoji: "😊", notes: 22 },
-// //           { mood: "Peaceful", emoji: "😌", notes: 15 },
-// //           { mood: "Excited", emoji: "🤩", notes: 8 },
-// //           { mood: "Stressed", emoji: "😩", notes: 4 },
-// //         ].map((item) => (
-// //           <div
-// //             key={item.mood}
-// //             className="p-3 rounded-[10px] border border-[#FAF5FF] bg-[#FAF5FF] shadow-md"
-// //           >
-// //             <div className="flex items-center justify-between mb-1">
-// //               <div className="flex items-center space-x-2">
-// //                 <span>{item.emoji}</span>
-// //                 <span className="text-[#0A0A0A] text-[14px] font-sans">
-// //                   {item.mood}
+// //   const MoodDistribution = () => {
+// //     const totalNotes = stats[0]?.value || 0;
+// //     const moodData = Object.entries(moodDistribution)
+// //       .map(([key, data]) => ({
+// //         mood: moodMap[key]?.name || key,
+// //         emoji: moodMap[key]?.emoji || "😊",
+// //         notes: data.noteCount || 0,
+// //       }))
+// //       .sort((a, b) => b.notes - a.notes);
+
+// //     return (
+// //       <div className="bg-white p-6 rounded-xl shadow mb-6">
+// //         <h3 className="flex items-center text-[14px] font-sans text-[#0A0A0A] mb-4">
+// //           Mood Distribution <TrendingUp className="w-4 h-4 ml-2" />
+// //         </h3>
+// //         <div className="grid grid-cols-2 gap-4">
+// //           {moodData.map((item) => (
+// //             <div
+// //               key={item.mood}
+// //               className="p-3 rounded-[10px] border border-[#FAF5FF] bg-[#FAF5FF] shadow-md"
+// //             >
+// //               <div className="flex items-center justify-between mb-1">
+// //                 <div className="flex items-center space-x-2">
+// //                   <span>{item.emoji}</span>
+// //                   <span className="text-[#0A0A0A] text-[14px] font-sans">
+// //                     {item.mood}
+// //                   </span>
+// //                 </div>
+// //                 <span className="text-xs text-gray-500">
+// //                   {item.notes} notes
 // //                 </span>
 // //               </div>
-// //               <span className="text-xs text-gray-500">{item.notes} notes</span>
+// //               <div className="w-full h-2 bg-[#E5E7EB] rounded-full overflow-hidden">
+// //                 <div
+// //                   className="h-full bg-gradient-to-r from-[#AD46FF] to-[#F6339A]"
+// //                   style={{
+// //                     width:
+// //                       totalNotes > 0
+// //                         ? `${(item.notes / totalNotes) * 100}%`
+// //                         : "0%",
+// //                   }}
+// //                 ></div>
+// //               </div>
 // //             </div>
-// //             <div className="w-full h-2 bg-[#E5E7EB] rounded-full overflow-hidden">
-// //               <div
-// //                 className="h-full bg-gradient-to-r from-[#AD46FF] to-[#F6339A]"
-// //                 style={{ width: `${(item.notes / 50) * 100}%` }}
-// //               ></div>
-// //             </div>
-// //           </div>
-// //         ))}
+// //           ))}
+// //         </div>
 // //       </div>
-// //     </div>
-// //   );
+// //     );
+// //   };
 
 // //   const MoodPatternsChart = () => (
 // //     <div className="bg-white p-6 rounded-[14px] shadow-md mb-6">
@@ -396,7 +434,6 @@
 // //         </BarChart>
 // //       </ResponsiveContainer>
 
-// //       {/* Export Section UI */}
 // //       <div className="mt-4 pt-4 border-t border-gray-100 flex justify-end items-center space-x-3">
 // //         <span className="text-sm text-gray-600">Export Format</span>
 // //         <select
@@ -444,7 +481,7 @@
 
 // //   const ProfileStats = () => (
 // //     <div className="grid grid-cols-3 gap-4">
-// //       {exportStats.map((stat) => (
+// //       {stats.map((stat) => (
 // //         <div
 // //           key={stat.label}
 // //           className="flex flex-col items-center justify-center p-4 rounded-[14px] bg-gradient-to-r from-[#FEF2F2] to-[#DCFCE7] border border-[#B9F8CF]"
@@ -468,9 +505,7 @@
 // //   return (
 // //     <div className="min-h-screen bg-gradient-to-b from-[#FEF2F2] via-[#FEF2F2] to-[#FAF5FF] p-6 md:p-10 lg:p-12 lg:px-26">
 // //       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
-// //         {/* Profile Card (left column) */}
 // //         <div className="bg-white p-8 rounded-[14px] shadow flex flex-col items-center">
-// //           {/* Avatar and Profile Info... */}
 // //           <div className="relative w-28 h-28 mb-4">
 // //             <div
 // //               className="w-full h-full rounded-full flex items-center justify-center text-[14px] font-bold text-white"
@@ -479,7 +514,7 @@
 // //                   "linear-gradient(to right top, #AD46FF, #F6339A)",
 // //               }}
 // //             >
-// //               U
+// //               {profile.username.charAt(0).toUpperCase()}
 // //             </div>
 // //           </div>
 
@@ -494,7 +529,6 @@
 // //           </div>
 
 // //           <div className="w-full space-y-4">
-// //             {/* Input fields */}
 // //             <div className="flex items-center p-3 border rounded-lg bg-gray-50">
 // //               <Mail className="w-5 h-5 text-gray-400 mr-3" />
 // //               <input
@@ -536,7 +570,6 @@
 // //                 }`}
 // //               />
 // //             </div>
-// //             {/* Save / Cancel buttons */}
 // //             {editing && (
 // //               <div className="flex space-x-3">
 // //                 <button
@@ -553,7 +586,6 @@
 // //                 </button>
 // //               </div>
 // //             )}
-// //             {/* Action buttons */}
 // //             {!editing && (
 // //               <button
 // //                 onClick={() => setShowPasswordModal(true)}
@@ -575,7 +607,6 @@
 // //           </div>
 // //         </div>
 
-// //         {/* Insights (right column) */}
 // //         <div className="lg:col-span-2 space-y-6">
 // //           <MoodDistribution />
 // //           <MoodPatternsChart />
@@ -583,7 +614,6 @@
 // //         </div>
 // //       </div>
 
-// //       {/* Password Change Modal */}
 // //       {showPasswordModal && (
 // //         <div className="fixed inset-0 bg-black bg-opacity-40 flex justify-center items-center z-50">
 // //           <div className="bg-white p-6 rounded-xl shadow-lg w-full max-w-md">
@@ -653,10 +683,8 @@
 // //         </div>
 // //       )}
 
-// //       {/* 🖼️ Hidden component to generate the image data */}
 // //       <div
 // //         id="export-card-wrapper"
-// //         // Use transform to move it off-screen for reliable rendering
 // //         className="fixed top-0 left-0 -z-50"
 // //         style={{
 // //           width: "400px",
@@ -665,14 +693,13 @@
 // //         }}
 // //       >
 // //         <ExportSummaryCard
-// //           stats={exportStats}
-// //           date="September 2025"
+// //           stats={stats}
+// //           date="October 2025"
 // //           socialTag={`@${profile.username || "user"}`}
-// //           topMoods={topMoods} // Passed the dynamically calculated moods
+// //           topMoods={topMoods}
 // //         />
 // //       </div>
 
-// //       {/* 🖼️ Image Preview Modal */}
 // //       {showPreviewModal && (
 // //         <div className="fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center z-50 p-4">
 // //           <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl transform transition-all duration-300">
@@ -688,7 +715,6 @@
 // //               </button>
 // //             </div>
 
-// //             {/* Image Container */}
 // //             <div className="p-4 overflow-y-auto max-h-[80vh]">
 // //               {previewImageSrc ? (
 // //                 <img
@@ -703,7 +729,6 @@
 // //               )}
 // //             </div>
 
-// //             {/* Actions */}
 // //             <div className="p-4 flex justify-end space-x-3 border-t border-gray-200">
 // //               <button
 // //                 onClick={() => {
@@ -731,7 +756,7 @@
 
 // // export default ProfilePage;
 
-// // src/components/ProfilePage.tsx
+
 // import React, { useState, useEffect } from "react";
 // import {
 //   Mail,
@@ -753,25 +778,30 @@
 //   ResponsiveContainer,
 // } from "recharts";
 // import html2canvas from "html2canvas";
-// import { changePassword, editProfile, getTotalCount, getStreak } from "../api";
+// import {
+//   changePassword,
+//   editProfile,
+//   getTotalCount,
+//   getStreak,
+//   getMe,
+//   getMoodNoteCounts,
+//   getWeeklyMoodCounts,
+// } from "../api";
 
 // // --- Data & Constants ---
-// const moodPatternData = [
-//   { name: "Mon", happy: 4, stressed: 1, excited: 1, peaceful: 1, neutral: 1 },
-//   { name: "Tue", happy: 2, stressed: 2, excited: 1, peaceful: 1, neutral: 2 },
-//   { name: "Wed", happy: 3, stressed: 0, excited: 2, peaceful: 2, neutral: 1 },
-//   { name: "Thu", happy: 5, stressed: 0, excited: 1, peaceful: 2, neutral: 0 },
-//   { name: "Fri", happy: 3, stressed: 1, excited: 2, peaceful: 1, neutral: 1 },
-//   { name: "Sat", happy: 1, stressed: 2, excited: 1, peaceful: 2, neutral: 2 },
-//   { name: "Sun", happy: 2, stressed: 0, excited: 1, peaceful: 3, neutral: 2 },
-// ];
-
 // const moodColors = {
 //   happy: "#4CAF50",
 //   stressed: "#F44336",
 //   excited: "#FFC107",
 //   peaceful: "#9C27B0",
 //   neutral: "#2196F3",
+// };
+
+// const moodMap = {
+//   ecstatic: { name: "Excited", emoji: "🤩" },
+//   happy: { name: "Happy", emoji: "😊" },
+//   stressed: { name: "Stressed", emoji: "😩" },
+//   peaceful: { name: "Peaceful", emoji: "😌" },
 // };
 
 // const CustomTooltip = ({ active, payload, label }) => {
@@ -798,7 +828,7 @@
 //   const defaultMoods = [
 //     { name: "Happy", emoji: "😊" },
 //     { name: "Neutral", emoji: "😐" },
-//     { name: "Sad", emoji: "😭" },
+//     { name: "Stressed", emoji: "😩" },
 //   ];
 //   const displayMoods =
 //     topMoods && topMoods.length === 3 ? topMoods : defaultMoods;
@@ -894,6 +924,8 @@
 //     { label: "Day Streak", value: 0 },
 //     { label: "Happy Days", value: "0%" },
 //   ]);
+//   const [moodDistribution, setMoodDistribution] = useState({});
+//   const [moodPatternData, setMoodPatternData] = useState([]);
 
 //   const [formData, setFormData] = useState({
 //     oldPassword: "",
@@ -908,19 +940,44 @@
 //   });
 //   const [tempProfile, setTempProfile] = useState(profile);
 
-//   // Fetch stats
+//   // Fetch stats and profile
 //   useEffect(() => {
 //     const fetchStats = async () => {
 //       try {
-//         const [totalRes, streakRes] = await Promise.all([
+//         const [totalRes, streakRes, user, moodDist, weeklyRes] = await Promise.all([
 //           getTotalCount(),
 //           getStreak(),
+//           getMe(),
+//           getMoodNoteCounts(),
+//           getWeeklyMoodCounts(),
 //         ]);
+//         const userProfile = {
+//           username: user.username || "user",
+//           email: user.email || "user@fifthlab.com",
+//           phone: "+234 805 678 6758", // Keep hardcoded if not available
+//         };
+//         setProfile(userProfile);
+//         setTempProfile(userProfile);
 //         setStats([
 //           { label: "Total Notes", value: totalRes.count },
 //           { label: "Day Streak", value: streakRes.streak },
 //           { label: "Happy Days", value: "45%" }, // Hardcoded for now
 //         ]);
+//         setMoodDistribution(moodDist);
+
+//         // Transform weekly mood data for chart
+//         const transformedData = Object.entries(weeklyRes).map(([dayAbbr, moods]) => {
+//           const dayName = dayAbbr.charAt(0).toUpperCase() + dayAbbr.slice(1);
+//           return {
+//             name: dayName,
+//             happy: moods.happy || 0,
+//             stressed: moods.stressed || 0,
+//             excited: moods.ecstatic || 0,
+//             peaceful: moods.peaceful || 0,
+//             neutral: 0,
+//           };
+//         });
+//         setMoodPatternData(transformedData);
 //       } catch (err) {
 //         console.error(err);
 //       }
@@ -948,7 +1005,7 @@
 //       neutral: { name: "Neutral", emoji: "😐" },
 //       excited: { name: "Excited", emoji: "🤩" },
 //       peaceful: { name: "Peaceful", emoji: "😌" },
-//       stressed: { name: "Sad", emoji: "😭" },
+//       stressed: { name: "Stressed", emoji: "😩" },
 //     };
 
 //     return sortedMoods.map(([mood, count]) => ({
@@ -974,6 +1031,7 @@
 //         email: tempProfile.email,
 //       });
 //       setProfile(tempProfile);
+//       setTempProfile(tempProfile);
 //       setEditing(false);
 //     } catch (err) {
 //       console.error("Error updating profile:", err);
@@ -1064,42 +1122,55 @@
 //     }
 //   };
 
-//   const MoodDistribution = () => (
-//     <div className="bg-white p-6 rounded-xl shadow mb-6">
-//       <h3 className="flex items-center text-[14px] font-sans text-[#0A0A0A] mb-4">
-//         Mood Distribution <TrendingUp className="w-4 h-4 ml-2" />
-//       </h3>
-//       <div className="grid grid-cols-2 gap-4">
-//         {[
-//           { mood: "Happy", emoji: "😊", notes: 22 },
-//           { mood: "Peaceful", emoji: "😌", notes: 15 },
-//           { mood: "Excited", emoji: "🤩", notes: 8 },
-//           { mood: "Stressed", emoji: "😩", notes: 4 },
-//         ].map((item) => (
-//           <div
-//             key={item.mood}
-//             className="p-3 rounded-[10px] border border-[#FAF5FF] bg-[#FAF5FF] shadow-md"
-//           >
-//             <div className="flex items-center justify-between mb-1">
-//               <div className="flex items-center space-x-2">
-//                 <span>{item.emoji}</span>
-//                 <span className="text-[#0A0A0A] text-[14px] font-sans">
-//                   {item.mood}
+//   const MoodDistribution = () => {
+//     const totalNotes = stats[0]?.value || 0;
+//     const moodData = Object.entries(moodDistribution)
+//       .map(([key, data]) => ({
+//         mood: moodMap[key]?.name || key,
+//         emoji: moodMap[key]?.emoji || "😊",
+//         notes: data.noteCount || 0,
+//       }))
+//       .sort((a, b) => b.notes - a.notes);
+
+//     return (
+//       <div className="bg-white p-6 rounded-xl shadow mb-6">
+//         <h3 className="flex items-center text-[14px] font-sans text-[#0A0A0A] mb-4">
+//           Mood Distribution <TrendingUp className="w-4 h-4 ml-2" />
+//         </h3>
+//         <div className="grid grid-cols-2 gap-4">
+//           {moodData.map((item) => (
+//             <div
+//               key={item.mood}
+//               className="p-3 rounded-[10px] border border-[#FAF5FF] bg-[#FAF5FF] shadow-md"
+//             >
+//               <div className="flex items-center justify-between mb-1">
+//                 <div className="flex items-center space-x-2">
+//                   <span>{item.emoji}</span>
+//                   <span className="text-[#0A0A0A] text-[14px] font-sans">
+//                     {item.mood}
+//                   </span>
+//                 </div>
+//                 <span className="text-xs text-gray-500">
+//                   {item.notes} notes
 //                 </span>
 //               </div>
-//               <span className="text-xs text-gray-500">{item.notes} notes</span>
+//               <div className="w-full h-2 bg-[#E5E7EB] rounded-full overflow-hidden">
+//                 <div
+//                   className="h-full bg-gradient-to-r from-[#AD46FF] to-[#F6339A]"
+//                   style={{
+//                     width:
+//                       totalNotes > 0
+//                         ? `${(item.notes / totalNotes) * 100}%`
+//                         : "0%",
+//                   }}
+//                 ></div>
+//               </div>
 //             </div>
-//             <div className="w-full h-2 bg-[#E5E7EB] rounded-full overflow-hidden">
-//               <div
-//                 className="h-full bg-gradient-to-r from-[#AD46FF] to-[#F6339A]"
-//                 style={{ width: `${(item.notes / 50) * 100}%` }}
-//               ></div>
-//             </div>
-//           </div>
-//         ))}
+//           ))}
+//         </div>
 //       </div>
-//     </div>
-//   );
+//     );
+//   };
 
 //   const MoodPatternsChart = () => (
 //     <div className="bg-white p-6 rounded-[14px] shadow-md mb-6">
@@ -1207,7 +1278,7 @@
 //                   "linear-gradient(to right top, #AD46FF, #F6339A)",
 //               }}
 //             >
-//               U
+//               {profile.username.charAt(0).toUpperCase()}
 //             </div>
 //           </div>
 
@@ -1449,6 +1520,7 @@
 
 // export default ProfilePage;
 
+
 import React, { useState, useEffect } from "react";
 import {
   Mail,
@@ -1476,25 +1548,24 @@ import {
   getTotalCount,
   getStreak,
   getMe,
+  getMoodNoteCounts,
+  getWeeklyMoodCounts,
 } from "../api";
 
 // --- Data & Constants ---
-const moodPatternData = [
-  { name: "Mon", happy: 4, stressed: 1, excited: 1, peaceful: 1, neutral: 1 },
-  { name: "Tue", happy: 2, stressed: 2, excited: 1, peaceful: 1, neutral: 2 },
-  { name: "Wed", happy: 3, stressed: 0, excited: 2, peaceful: 2, neutral: 1 },
-  { name: "Thu", happy: 5, stressed: 0, excited: 1, peaceful: 2, neutral: 0 },
-  { name: "Fri", happy: 3, stressed: 1, excited: 2, peaceful: 1, neutral: 1 },
-  { name: "Sat", happy: 1, stressed: 2, excited: 1, peaceful: 2, neutral: 2 },
-  { name: "Sun", happy: 2, stressed: 0, excited: 1, peaceful: 3, neutral: 2 },
-];
-
 const moodColors = {
   happy: "#4CAF50",
   stressed: "#F44336",
   excited: "#FFC107",
   peaceful: "#9C27B0",
   neutral: "#2196F3",
+};
+
+const moodMap = {
+  ecstatic: { name: "Excited", emoji: "🤩" },
+  happy: { name: "Happy", emoji: "😊" },
+  stressed: { name: "Stressed", emoji: "😩" },
+  peaceful: { name: "Peaceful", emoji: "😌" },
 };
 
 const CustomTooltip = ({ active, payload, label }) => {
@@ -1521,7 +1592,7 @@ const ExportSummaryCard = ({ stats, date, socialTag, topMoods }) => {
   const defaultMoods = [
     { name: "Happy", emoji: "😊" },
     { name: "Neutral", emoji: "😐" },
-    { name: "Sad", emoji: "😭" },
+    { name: "Stressed", emoji: "😩" },
   ];
   const displayMoods =
     topMoods && topMoods.length === 3 ? topMoods : defaultMoods;
@@ -1617,6 +1688,8 @@ const ProfilePage = () => {
     { label: "Day Streak", value: 0 },
     { label: "Happy Days", value: "0%" },
   ]);
+  const [moodDistribution, setMoodDistribution] = useState({});
+  const [moodPatternData, setMoodPatternData] = useState([]);
 
   const [formData, setFormData] = useState({
     oldPassword: "",
@@ -1635,10 +1708,12 @@ const ProfilePage = () => {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const [totalRes, streakRes, user] = await Promise.all([
+        const [totalRes, streakRes, user, moodDist, weeklyRes] = await Promise.all([
           getTotalCount(),
           getStreak(),
           getMe(),
+          getMoodNoteCounts(),
+          getWeeklyMoodCounts(),
         ]);
         const userProfile = {
           username: user.username || "user",
@@ -1652,6 +1727,21 @@ const ProfilePage = () => {
           { label: "Day Streak", value: streakRes.streak },
           { label: "Happy Days", value: "45%" }, // Hardcoded for now
         ]);
+        setMoodDistribution(moodDist);
+
+        // Transform weekly mood data for chart
+        const transformedData = Object.entries(weeklyRes).map(([dayAbbr, moods]) => {
+          const dayName = dayAbbr.charAt(0).toUpperCase() + dayAbbr.slice(1);
+          return {
+            name: dayName,
+            happy: moods.happy || 0,
+            stressed: moods.stressed || 0,
+            excited: moods.ecstatic || 0,
+            peaceful: moods.peaceful || 0,
+            neutral: 0,
+          };
+        });
+        setMoodPatternData(transformedData);
       } catch (err) {
         console.error(err);
       }
@@ -1679,7 +1769,7 @@ const ProfilePage = () => {
       neutral: { name: "Neutral", emoji: "😐" },
       excited: { name: "Excited", emoji: "🤩" },
       peaceful: { name: "Peaceful", emoji: "😌" },
-      stressed: { name: "Sad", emoji: "😭" },
+      stressed: { name: "Stressed", emoji: "😩" },
     };
 
     return sortedMoods.map(([mood, count]) => ({
@@ -1796,42 +1886,55 @@ const ProfilePage = () => {
     }
   };
 
-  const MoodDistribution = () => (
-    <div className="bg-white p-6 rounded-xl shadow mb-6">
-      <h3 className="flex items-center text-[14px] font-sans text-[#0A0A0A] mb-4">
-        Mood Distribution <TrendingUp className="w-4 h-4 ml-2" />
-      </h3>
-      <div className="grid grid-cols-2 gap-4">
-        {[
-          { mood: "Happy", emoji: "😊", notes: 22 },
-          { mood: "Peaceful", emoji: "😌", notes: 15 },
-          { mood: "Excited", emoji: "🤩", notes: 8 },
-          { mood: "Stressed", emoji: "😩", notes: 4 },
-        ].map((item) => (
-          <div
-            key={item.mood}
-            className="p-3 rounded-[10px] border border-[#FAF5FF] bg-[#FAF5FF] shadow-md"
-          >
-            <div className="flex items-center justify-between mb-1">
-              <div className="flex items-center space-x-2">
-                <span>{item.emoji}</span>
-                <span className="text-[#0A0A0A] text-[14px] font-sans">
-                  {item.mood}
+  const MoodDistribution = () => {
+    const totalNotes = stats[0]?.value || 0;
+    const moodData = Object.entries(moodDistribution)
+      .map(([key, data]) => ({
+        mood: moodMap[key]?.name || key,
+        emoji: moodMap[key]?.emoji || "😊",
+        notes: data.noteCount || 0,
+      }))
+      .sort((a, b) => b.notes - a.notes);
+
+    return (
+      <div className="bg-white p-6 rounded-xl shadow mb-6">
+        <h3 className="flex items-center text-[14px] font-sans text-[#0A0A0A] mb-4">
+          Mood Distribution <TrendingUp className="w-4 h-4 ml-2" />
+        </h3>
+        <div className="grid grid-cols-2 gap-4">
+          {moodData.map((item) => (
+            <div
+              key={item.mood}
+              className="p-3 rounded-[10px] border border-[#FAF5FF] bg-[#FAF5FF] shadow-md"
+            >
+              <div className="flex items-center justify-between mb-1">
+                <div className="flex items-center space-x-2">
+                  <span>{item.emoji}</span>
+                  <span className="text-[#0A0A0A] text-[14px] font-sans">
+                    {item.mood}
+                  </span>
+                </div>
+                <span className="text-xs text-gray-500">
+                  {item.notes} notes
                 </span>
               </div>
-              <span className="text-xs text-gray-500">{item.notes} notes</span>
+              <div className="w-full h-2 bg-[#E5E7EB] rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-gradient-to-r from-[#AD46FF] to-[#F6339A]"
+                  style={{
+                    width:
+                      totalNotes > 0
+                        ? `${(item.notes / totalNotes) * 100}%`
+                        : "0%",
+                  }}
+                ></div>
+              </div>
             </div>
-            <div className="w-full h-2 bg-[#E5E7EB] rounded-full overflow-hidden">
-              <div
-                className="h-full bg-gradient-to-r from-[#AD46FF] to-[#F6339A]"
-                style={{ width: `${(item.notes / 50) * 100}%` }}
-              ></div>
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   const MoodPatternsChart = () => (
     <div className="bg-white p-6 rounded-[14px] shadow-md mb-6">
@@ -1926,6 +2029,8 @@ const ProfilePage = () => {
       ))}
     </div>
   );
+
+  const currentDate = new Date().toLocaleString('default', { month: 'long', year: 'numeric' });
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#FEF2F2] via-[#FEF2F2] to-[#FAF5FF] p-6 md:p-10 lg:p-12 lg:px-26">
@@ -2119,7 +2224,7 @@ const ProfilePage = () => {
       >
         <ExportSummaryCard
           stats={stats}
-          date="October 2025"
+          date={currentDate}
           socialTag={`@${profile.username || "user"}`}
           topMoods={topMoods}
         />

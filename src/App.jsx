@@ -1,8 +1,6 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
 import { Routes, Route } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
 import LandingPage from './pages/LandingPage'
 import SignUp from './pages/SignUp'
 import SignIn from './pages/SignIn'
@@ -11,20 +9,111 @@ import Insights from './pages/Insights'
 import Profile from './pages/Profile'
 import ForgotPassword from "./pages/ForgotPassword";
 
-
 function App() {
-
   return (
     <div>
-      <Routes>
-        <Route path='/' element={<LandingPage />} />
-        <Route path='/signup' element={<SignUp />} />
-        <Route path='/signin' element={<SignIn />} />
-        <Route path='/home' element={<Home />} />
-        <Route path='/insights' element={<Insights />} />
-        <Route path='/profile' element={<Profile />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-      </Routes>
+      <AnimatePresence mode="wait">
+        <Routes>
+          <Route
+            path='/'
+            element={
+              <motion.div
+                key="landing"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.5 }}
+              >
+                <LandingPage />
+              </motion.div>
+            }
+          />
+          <Route
+            path='/signup'
+            element={
+              <motion.div
+                key="signup"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.5 }}
+              >
+                <SignUp />
+              </motion.div>
+            }
+          />
+          <Route
+            path='/signin'
+            element={
+              <motion.div
+                key="signin"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.5 }}
+              >
+                <SignIn />
+              </motion.div>
+            }
+          />
+          <Route
+            path='/home'
+            element={
+              <motion.div
+                key="home"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.5 }}
+              >
+                <Home />
+              </motion.div>
+            }
+          />
+          <Route
+            path='/insights'
+            element={
+              <motion.div
+                key="insights"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.5 }}
+              >
+                <Insights />
+              </motion.div>
+            }
+          />
+          <Route
+            path='/profile'
+            element={
+              <motion.div
+                key="profile"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.5 }}
+              >
+                <Profile />
+              </motion.div>
+            }
+          />
+          <Route
+            path="/forgot-password"
+            element={
+              <motion.div
+                key="forgot"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.5 }}
+              >
+                <ForgotPassword />
+              </motion.div>
+            }
+          />
+        </Routes>
+      </AnimatePresence>
     </div>
   )
 }
