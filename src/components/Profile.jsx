@@ -1,5 +1,3 @@
-
-
 // // import React, { useState, useEffect } from "react";
 // // import {
 // //   Mail,
@@ -755,7 +753,6 @@
 // // };
 
 // // export default ProfilePage;
-
 
 // import React, { useState, useEffect } from "react";
 // import {
@@ -1520,7 +1517,6 @@
 
 // export default ProfilePage;
 
-
 import React, { useState, useEffect } from "react";
 import {
   Mail,
@@ -1708,13 +1704,14 @@ const ProfilePage = () => {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const [totalRes, streakRes, user, moodDist, weeklyRes] = await Promise.all([
-          getTotalCount(),
-          getStreak(),
-          getMe(),
-          getMoodNoteCounts(),
-          getWeeklyMoodCounts(),
-        ]);
+        const [totalRes, streakRes, user, moodDist, weeklyRes] =
+          await Promise.all([
+            getTotalCount(),
+            getStreak(),
+            getMe(),
+            getMoodNoteCounts(),
+            getWeeklyMoodCounts(),
+          ]);
         const userProfile = {
           username: user.username || "user",
           email: user.email || "user@fifthlab.com",
@@ -1730,17 +1727,19 @@ const ProfilePage = () => {
         setMoodDistribution(moodDist);
 
         // Transform weekly mood data for chart
-        const transformedData = Object.entries(weeklyRes).map(([dayAbbr, moods]) => {
-          const dayName = dayAbbr.charAt(0).toUpperCase() + dayAbbr.slice(1);
-          return {
-            name: dayName,
-            happy: moods.happy || 0,
-            stressed: moods.stressed || 0,
-            excited: moods.ecstatic || 0,
-            peaceful: moods.peaceful || 0,
-            neutral: 0,
-          };
-        });
+        const transformedData = Object.entries(weeklyRes).map(
+          ([dayAbbr, moods]) => {
+            const dayName = dayAbbr.charAt(0).toUpperCase() + dayAbbr.slice(1);
+            return {
+              name: dayName,
+              happy: moods.happy || 0,
+              stressed: moods.stressed || 0,
+              excited: moods.ecstatic || 0,
+              peaceful: moods.peaceful || 0,
+              neutral: 0,
+            };
+          }
+        );
         setMoodPatternData(transformedData);
       } catch (err) {
         console.error(err);
@@ -1892,7 +1891,7 @@ const ProfilePage = () => {
       .map(([key, data]) => ({
         mood: moodMap[key]?.name || key,
         emoji: moodMap[key]?.emoji || "😊",
-        notes: data.noteCount || 0,
+        notes: data.moodCount || 0,
       }))
       .sort((a, b) => b.notes - a.notes);
 
@@ -2030,7 +2029,10 @@ const ProfilePage = () => {
     </div>
   );
 
-  const currentDate = new Date().toLocaleString('default', { month: 'long', year: 'numeric' });
+  const currentDate = new Date().toLocaleString("default", {
+    month: "long",
+    year: "numeric",
+  });
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#FEF2F2] via-[#FEF2F2] to-[#FAF5FF] p-6 md:p-10 lg:p-12 lg:px-26">
