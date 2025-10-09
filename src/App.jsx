@@ -7,6 +7,7 @@ import SignIn from './pages/SignIn'
 import Home from './pages/Home'
 import Insights from './pages/Insights'
 import Profile from './pages/Profile'
+import Settings from './pages/Settings'
 import ForgotPassword from "./pages/ForgotPassword";
 
 function App() {
@@ -95,6 +96,20 @@ function App() {
                 transition={{ duration: 0.5 }}
               >
                 <Profile />
+              </motion.div>
+            }
+          />
+          <Route
+            path='/settings'
+            element={
+              <motion.div
+                key="settings"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.5 }}
+              >
+                <Settings />
               </motion.div>
             }
           />

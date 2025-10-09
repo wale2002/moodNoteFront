@@ -117,7 +117,7 @@
 // export default Navbar;
 
 // src/components/Navbar.tsx
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
 import navlogo from "../assets/navlogo.png";
 import { Home, BarChart, User, Settings, Menu, X } from "lucide-react";
@@ -130,6 +130,19 @@ const navItems = [
 ];
 
 const Navbar = () => {
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    // Example: Fetch from your backend API
+    fetch("https://moodnote-jbpm.onrender.com/user", {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => setUser(data.user))
+      .catch((err) => console.error("Error fetching user:", err));
+  }, []);
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -188,8 +201,9 @@ const Navbar = () => {
             "0 0 0 2px rgba(255, 255, 255, 0.8), 0 0 0 4px rgba(167, 85, 240, 0.3)",
         }}
       >
-        A
+        {user?.name?.charAt(0)?.toUpperCase() || "U"}
       </div>
+
 
       {/* Mobile Menu Button */}
       <button
