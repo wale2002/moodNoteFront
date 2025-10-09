@@ -706,3 +706,8 @@ export const getWeeklyMoodCounts = async () => {
   const response = await api.get("/moods/mood-weekly");
   return response.data.data; // { mon: {ecstatic: count, happy: count, stressed: count, peaceful: count, total: count}, ... }
 };
+
+export const deleteAllNotesAndMoods = async () => {
+  const response = await api.delete("/notes/notes-and-moods");
+  return response.data; // oga test this thing jooorrrrrrr
+};

@@ -117,10 +117,12 @@
 // export default Navbar;
 
 // src/components/Navbar.tsx
+// src/components/Navbar.tsx
 import React, { useState, useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
 import navlogo from "../assets/navlogo.png";
 import { Home, BarChart, User, Settings, Menu, X } from "lucide-react";
+import { getMe } from "../api"; // Adjust the import path to your api.ts file
 
 const navItems = [
   { name: "Home", icon: Home, href: "/home" },
@@ -131,20 +133,21 @@ const navItems = [
 
 const Navbar = () => {
   const [user, setUser] = useState(null);
-
-  useEffect(() => {
-    // Example: Fetch from your backend API
-    fetch("https://moodnote-jbpm.onrender.com/user", {
-      headers: {
-        Authorization: `Bearer ${localStorage.getItem("token")}`,
-      },
-    })
-      .then((res) => res.json())
-      .then((data) => setUser(data.user))
-      .catch((err) => console.error("Error fetching user:", err));
-  }, []);
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const userData = await getMe();
+        setUser(userData);
+      } catch (err) {
+        console.error("Error fetching user:", err);
+      }
+    };
+
+    fetchUser();
+  }, []);
 
   const activeBgClass =
     "bg-gradient-to-r from-[#9810FA] to-[#E60076] text-white text-[14px] font-sans";
@@ -201,9 +204,8 @@ const Navbar = () => {
             "0 0 0 2px rgba(255, 255, 255, 0.8), 0 0 0 4px rgba(167, 85, 240, 0.3)",
         }}
       >
-        {user?.name?.charAt(0)?.toUpperCase() || "U"}
+        {user?.username?.charAt(0)?.toUpperCase() || "U"}
       </div>
-
 
       {/* Mobile Menu Button */}
       <button
@@ -242,7 +244,7 @@ const Navbar = () => {
                 "0 0 0 2px rgba(255, 255, 255, 0.8), 0 0 0 4px rgba(167, 85, 240, 0.3)",
             }}
           >
-            A
+            {user?.username?.charAt(0)?.toUpperCase() || "U"}
           </div>
         </div>
       )}
