@@ -7,8 +7,8 @@ const SettingsPage = () => {
   const [emailNotifications, setEmailNotifications] = useState(false);
   const [userEmail, setUserEmail] = useState("");
   const [users, setUsers] = useState([
-    "opeyemifashina80@gmail.com",
-    "samuelfastine@gmail.com",
+    // "opeyemifashina80@gmail.com",
+    // "",
   ]);
   const [isDeleting, setIsDeleting] = useState(false);
   const [message, setMessage] = useState("");
