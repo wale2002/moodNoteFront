@@ -479,8 +479,8 @@
 // api.ts
 import axios from "axios";
 
-const API_URL = "https://moodnote-jbpm.onrender.com";
-// const API_URL = "http://localhost:5000";
+// const API_URL = "https://moodnote-jbpm.onrender.com";
+const API_URL = "http://localhost:5000";
 
 // Create an Axios instance with base URL
 const api = axios.create({
@@ -710,4 +710,14 @@ export const getWeeklyMoodCounts = async () => {
 export const deleteAllNotesAndMoods = async () => {
   const response = await api.delete("/notes/notes-and-moods");
   return response.data; // oga test this thing jooorrrrrrr
+};
+// api.ts (add to Note API section)
+export const getSharedNotes = async (token: any) => {
+  const response = await api.get(`/notes/view/${token}`);
+  return response.data.data; // { user, notes, moods }
+};
+// api.ts (add to Auth API section)
+export const addUser = async (data: { email: string }) => {
+  const response = await api.post("/auth/add-user", data);
+  return response.data; // { statusCode, status, data: { ownerId, sharedEmail, viewToken, viewLink }, message }
 };
